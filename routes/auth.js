@@ -27,15 +27,16 @@ router.post('/login',async (req, res) => {
     }
 });
 
-router.get('/users/:id', (req, res) => {
-    getUsers(req, res)
-        .then((response) => {
-            log.debug("GET: /api/auth/users/:id");
-            res.send(response);
-        }).catch((error) => {
-            log.error("GET: /api/auth/users/:id", error);
-            res.customRes(error.message);
-        })
+router.get('/users/:id',async (req, res) => {
+    try{
+        const response = await getUsers(req, res);
+        log.debug("GET: /api/auth/users/:id");
+        res.send(response);
+    }catch(error){
+        log.error("GET: /api/auth/users/:id", error);
+        res.customRes(error.message);
+    }
+
 });
 
 router.get('/all/users', verifyToken, (req, res) => {
