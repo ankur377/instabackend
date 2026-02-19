@@ -5,26 +5,26 @@ const { verifyToken } = require('../middleware/token');
 
 const { getUserDetail, getUsers, registerUser, loginUser, deleteUser, updateUser } = require('../controllers/auth/auth');
 
-router.post('/register', (req, res) => {
+router.post('/register',async (req, res) => {
     try {
         log.debug("POST: /api/auth/register");
-        registerUser(req, res)
-    } catch {
+        const response = await registerUser(req, res);
+    } catch(error) {
         log.error("POST: /api/auth/register", error);
         res.customRes(error.message);
     }
 
 });
 
-router.post('/login', (req, res) => {
-    loginUser(req, res)
-        .then((response) => {
-            log.debug("POST: /api/auth/login");
-            res.send(response);
-        }).catch((error) => {
-            log.error("POST: /api/auth/login", error);
-            res.customRes(error.message);
-        })
+router.post('/login',async (req, res) => {
+    try{
+        const response = await loginUser(req, res);
+        log.debug("POST: /api/auth/login");
+        res.send(response);
+    } catch (error){
+        log.error("POST: /api/auth/login", error);
+        res.customRes(error.message);
+    }
 });
 
 router.get('/users/:id', (req, res) => {
